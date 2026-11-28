@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://cei8sb6lwkppd"]
+
+[node name="Cell" type="Button" unique_id=1859843608]
+custom_minimum_size = Vector2(64, 64)

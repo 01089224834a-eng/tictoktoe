@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bujfbgmnnbjch"]
 
 [ext_resource type="Script" uid="uid://bluxwpgjmy68x" path="res://game/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://game/cell.tscn" id="2_cell"]
 
 [node name="Main" type="Control" unique_id=605597896]
 layout_mode = 3
@@ -10,6 +11,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_main")
+cell_scene = ExtResource("2_cell")
 
 [node name="Center" type="CenterContainer" parent="." unique_id=812051147]
 layout_mode = 1
