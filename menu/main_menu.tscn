@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://epb4bbsqb6wt"]
+
+[ext_resource type="Script" uid="uid://c8wqhpqyytxd7" path="res://menu/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" uid="uid://bujfbgmnnbjch" path="res://game/main.tscn" id="2_game"]
+[ext_resource type="Theme" uid="uid://bbc4dln0o3kfr" path="res://ui/game_theme.tres" id="3_theme"]
+[ext_resource type="Script" uid="uid://ce8b1na5atidg" path="res://game/board_mark.gd" id="4_mark"]
+[ext_resource type="PackedScene" path="res://menu/menu_background.tscn" id="5_background"]
+[ext_resource type="PackedScene" uid="uid://cihrcoadsllmf" path="res://menu/menu_button.tscn" id="6_button"]
+[ext_resource type="FontFile" uid="uid://bml0eu3j0u6ox" path="res://assets/fonts/Cafe24Ssurround-v2.0.ttf" id="7_font"]
+[ext_resource type="AudioStream" uid="uid://cvniq41v4fm47" path="res://assets/audio/Cozy-Game-Loop.ogg" id="8_music"]
+
+[node name="MainMenu" type="Control" unique_id=657400410]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_theme")
+script = ExtResource("1_menu")
+game_scene = ExtResource("2_game")
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_music")
+volume_db = -14.0
+autoplay = true
+
+[node name="Background" parent="." unique_id=1392749563 instance=ExtResource("5_background")]
+layout_mode = 1
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1898081955]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_right = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Center" unique_id=920749997]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Center/Content" unique_id=1209485779]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"Heading"
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("7_font")
+theme_override_font_sizes/font_size = 72
+text = "뇌절 틱택토"
+horizontal_alignment = 1
+
+[node name="Decoration" type="Control" parent="Center/Content/Title" unique_id=1705046965]
+modulate = Color(1, 1, 1, 0.76)
+show_behind_parent = true
+anchors_preset = 0
+offset_left = -35.0
+offset_top = 24.0
+offset_right = -35.0
+offset_bottom = 24.0
+rotation = -0.45
+mouse_filter = 2
+
+[node name="OMark" type="Control" parent="Center/Content/Title/Decoration" unique_id=546240090]
+anchors_preset = 0
+offset_left = -8.378674
+offset_top = -24.037437
+offset_right = 64.83098
+offset_bottom = 38.364784
+mouse_filter = 2
+theme_type_variation = &"BoardMark"
+script = ExtResource("4_mark")
+shape = 2
+radius = 9.0
+stroke_width = 4.5
+reference_size = 26.0
+
+[node name="XMark" type="Control" parent="Center/Content/Title/Decoration" unique_id=509598240]
+anchors_preset = 0
+offset_left = 31.632198
+offset_top = -25.522259
+offset_right = 109.04254
+offset_bottom = 30.374958
+rotation = 0.05235988
+mouse_filter = 2
+theme_type_variation = &"BoardMark"
+script = ExtResource("4_mark")
+shape = 1
+radius = 9.0
+stroke_width = 6.0
+reference_size = 30.0
+
+[node name="Buttons" type="VBoxContainer" parent="Center/Content" unique_id=1871879295]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 14
+
+[node name="StartButton" parent="Center/Content/Buttons" unique_id=264328838 instance=ExtResource("6_button")]
+layout_mode = 2
+text = "게임 시작"
+
+[node name="StageSelectButton" parent="Center/Content/Buttons" unique_id=2118772251 instance=ExtResource("6_button")]
+layout_mode = 2
+disabled = true
+text = "스테이지 선택"
+
+[node name="SettingsButton" parent="Center/Content/Buttons" unique_id=295544714 instance=ExtResource("6_button")]
+layout_mode = 2
+disabled = true
+text = "설정"
+
+[node name="QuitButton" parent="Center/Content/Buttons" unique_id=1777459266 instance=ExtResource("6_button")]
+layout_mode = 2
+text = "게임 종료"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=472990890]
+
+[connection signal="pressed" from="Center/Content/Buttons/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="Center/Content/Buttons/QuitButton" to="." method="_on_quit_button_pressed"]

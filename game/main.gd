@@ -3,6 +3,7 @@ extends Control
 
 const Rules = preload("res://game/classic_rules.gd")
 const GameSession = preload("res://game/game_session.gd")
+const BoardMark = preload("res://game/board_mark.gd")
 
 @export_category("게임판 표시")
 @export_group("셀 씬")
@@ -10,10 +11,10 @@ const GameSession = preload("res://game/game_session.gd")
 @export var cell_scene: PackedScene
 
 @export_group("칸 표시 문자")
-## X가 놓인 칸, 차례, 승리 결과에 표시할 문자.
-@export var x_mark: String = "안"
-## O가 놓인 칸, 차례, 승리 결과에 표시할 문자.
-@export var o_mark: String = "영"
+## X가 놓인 칸, 차례, 승리 결과에 표시할 문자. 기본값은 칸에서 둥근 기호로 그린다.
+@export var x_mark: String = "X"
+## O가 놓인 칸, 차례, 승리 결과에 표시할 문자. 기본값은 칸에서 둥근 기호로 그린다.
+@export var o_mark: String = "O"
 ## 규칙상 돌을 놓을 수 없는 칸에 표시할 문자.
 @export var blocked_mark: String = "#"
 
@@ -73,8 +74,15 @@ func _on_next_pressed() -> void:
 func _refresh_ui() -> void:
 	_stage_label.text = "스테이지 %d" % (_session.current_stage + 1)
 	for index in range(_cell_buttons.size()):
-		_cell_buttons[index].text = _get_cell_text(_session.get_cell(index))
-		_cell_buttons[index].disabled = not _session.can_play(index)
+		var button := _cell_buttons[index]
+		var mark_text := _get_cell_text(_session.get_cell(index))
+		var mark := button.get_node_or_null("Mark") as BoardMark
+		# 그림을 지원하지 않는 셀이나 사용자 지정 문자는 버튼의 텍스트를 사용한다.
+		var shows_symbol := mark != null and mark.show_symbol(mark_text)
+		button.text = "" if shows_symbol else mark_text
+		if mark != null:
+			button.accessibility_name = mark_text if shows_symbol else ""
+		button.disabled = not _session.can_play(index)
 
 	match _session.result:
 		Rules.Result.X_WON:
