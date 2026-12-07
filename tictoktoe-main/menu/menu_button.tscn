@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cihrcoadsllmf"]
+
+[ext_resource type="Theme" uid="uid://bbc4dln0o3kfr" path="res://ui/game_theme.tres" id="1_theme"]
+[ext_resource type="FontFile" uid="uid://bml0eu3j0u6ox" path="res://assets/fonts/Cafe24Ssurround-v2.0.ttf" id="2_font"]
+
+[node name="MenuButton" type="Button" unique_id=446398648]
+custom_minimum_size = Vector2(320, 56)
+offset_left = -1.0
+offset_right = 319.0
+offset_bottom = 56.0
+theme = ExtResource("1_theme")
+theme_type_variation = &"MainMenuButton"
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 22

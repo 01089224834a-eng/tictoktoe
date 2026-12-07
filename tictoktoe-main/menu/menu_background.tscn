@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" uid="uid://bbc4dln0o3kfr" path="res://ui/game_theme.tres" id="1_theme"]
+[ext_resource type="PackedScene" path="res://menu/background_blob.tscn" id="2_blob"]
+
+[node name="MenuBackground" type="Panel"]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+
+[node name="RoseHaloAnchor" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.35
+anchor_top = 0.34
+anchor_right = 0.35
+anchor_bottom = 0.34
+mouse_filter = 2
+
+[node name="RoseHalo" parent="RoseHaloAnchor" instance=ExtResource("2_blob")]
+position = Vector2(0, 0)
+rotation = -0.55
+scale = Vector2(1.03, 0.79)
+color = Color(0.98823529, 0.93333333, 0.94901961, 1)
+
+[node name="BlueHaloAnchor" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.64
+anchor_top = 0.26
+anchor_right = 0.64
+anchor_bottom = 0.26
+mouse_filter = 2
+
+[node name="BlueHalo" parent="BlueHaloAnchor" instance=ExtResource("2_blob")]
+position = Vector2(0, 0)
+rotation = -0.38
+scale = Vector2(1.17, 0.87)
+color = Color(0.91764706, 0.94901961, 0.99215686, 1)
+
+[node name="BlueCornerAnchor" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0
+anchor_top = 1
+anchor_right = 0
+anchor_bottom = 1
+mouse_filter = 2
+
+[node name="BlueCorner" parent="BlueCornerAnchor" instance=ExtResource("2_blob")]
+position = Vector2(28, -16)
+rotation = 0.33
+scale = Vector2(1.95, 1.42)
+color = Color(0.91764706, 0.94901961, 0.99215686, 1)
+
+[node name="RoseCornerAnchor" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+mouse_filter = 2
+
+[node name="RoseCorner" parent="RoseCornerAnchor" instance=ExtResource("2_blob")]
+position = Vector2(-12, -15)
+rotation = -0.64
+scale = Vector2(1.58, 1.28)
+color = Color(0.98823529, 0.93333333, 0.94901961, 1)
+
+[node name="BlueDotAnchor" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.24
+anchor_top = 0.2
+anchor_right = 0.24
+anchor_bottom = 0.2
+mouse_filter = 2
+
+[node name="BlueDot" parent="BlueDotAnchor" instance=ExtResource("2_blob")]
+position = Vector2(0, 0)
+rotation = 0.29
+scale = Vector2(0.065, 0.1)
+color = Color(0.88235294, 0.92941176, 0.98823529, 1)
+
+[node name="RoseDotAnchor" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.77
+anchor_top = 0.36
+anchor_right = 0.77
+anchor_bottom = 0.36
+mouse_filter = 2
+
+[node name="RoseDot" parent="RoseDotAnchor" instance=ExtResource("2_blob")]
+position = Vector2(0, 0)
+rotation = -0.3
+scale = Vector2(0.075, 0.12)
+color = Color(0.97647059, 0.88627451, 0.91764706, 1)

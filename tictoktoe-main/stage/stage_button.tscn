@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui/game_theme.tres" id="1_theme"]
+[ext_resource type="FontFile" path="res://assets/fonts/Cafe24Ssurround-v2.0.ttf" id="2_font"]
+[ext_resource type="Texture2D" path="res://assets/ui/stage_lock.png" id="3_lock"]
+[ext_resource type="Script" path="res://stage/stage_button.gd" id="4_script"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lock"]
+atlas = ExtResource("3_lock")
+region = Rect2(470, 142, 584, 654)
+filter_clip = true
+
+[node name="StageButton" type="Button"]
+custom_minimum_size = Vector2(178, 72)
+offset_right = 178.0
+offset_bottom = 72.0
+theme = ExtResource("1_theme")
+theme_type_variation = &"StageButton"
+theme_override_constants/icon_max_width = 19
+disabled = true
+icon = SubResource("AtlasTexture_lock")
+icon_alignment = 2
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("4_script")
+
+[node name="Captions" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="StageNumber" type="Label" parent="Captions"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.2392157, 0.2823529, 0.3568627, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 14
+text = "stage 1"
+horizontal_alignment = 1
+
+[node name="StageTitle" type="Label" parent="Captions"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"Heading"
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+max_lines_visible = 1
+text_overrun_behavior = 3

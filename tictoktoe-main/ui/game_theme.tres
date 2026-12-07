@@ -1,0 +1,225 @@
+[gd_resource type="Theme" format=3 uid="uid://bbc4dln0o3kfr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cell_normal"]
+resource_name = "대국 칸 기본"
+bg_color = Color(0.9411765, 0.94509804, 0.95686275, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8784314, 0.8901961, 0.9137255, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cell_focus"]
+resource_name = "대국 칸 키보드 초점"
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5372549, 0.5568628, 0.60784316, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cell_hover"]
+resource_name = "마우스를 올린 대국 칸"
+bg_color = Color(0.8862745, 0.89411765, 0.91764706, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8784314, 0.8901961, 0.9137255, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cell_pressed"]
+resource_name = "누르는 중인 대국 칸"
+bg_color = Color(0.83137256, 0.84313726, 0.87058824, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8784314, 0.8901961, 0.9137255, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
+resource_name = "기본 버튼"
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.9411765, 0.94509804, 0.95686275, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus"]
+resource_name = "키보드 초점 테두리"
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5372549, 0.5568628, 0.60784316, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+resource_name = "마우스를 올린 버튼"
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.8862745, 0.89411765, 0.91764706, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+resource_name = "누르는 중인 버튼"
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.83137256, 0.84313726, 0.87058824, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_normal"]
+resource_name = "메뉴 버튼 기본"
+content_margin_left = 20.0
+content_margin_top = 7.0
+content_margin_right = 20.0
+content_margin_bottom = 7.0
+bg_color = Color(0.9411765, 0.94509804, 0.95686275, 1)
+border_width_bottom = 2
+border_color = Color(0.84705883, 0.8627451, 0.9019608, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0.3882353, 0.4509804, 0.5686275, 0.12)
+shadow_size = 7
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_focus"]
+resource_name = "메뉴 버튼 키보드 초점"
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5372549, 0.5568628, 0.60784316, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_hover"]
+resource_name = "메뉴 버튼 호버"
+content_margin_left = 20.0
+content_margin_top = 7.0
+content_margin_right = 20.0
+content_margin_bottom = 7.0
+bg_color = Color(0.8862745, 0.89411765, 0.91764706, 1)
+border_width_bottom = 2
+border_color = Color(0.84705883, 0.8627451, 0.9019608, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0.3882353, 0.4509804, 0.5686275, 0.13)
+shadow_size = 8
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_pressed"]
+resource_name = "메뉴 버튼 누름"
+content_margin_left = 20.0
+content_margin_top = 7.0
+content_margin_right = 20.0
+content_margin_bottom = 7.0
+bg_color = Color(0.83137256, 0.84313726, 0.87058824, 1)
+border_width_bottom = 2
+border_color = Color(0.84705883, 0.8627451, 0.9019608, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0.3882353, 0.4509804, 0.5686275, 0.09)
+shadow_size = 5
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stage_locked"]
+resource_name = "잠긴 스테이지"
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.6901961, 0.7372549, 0.8156863, 1)
+border_width_bottom = 2
+border_color = Color(0.6117647, 0.6705882, 0.7686275, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0.3882353, 0.4509804, 0.5686275, 0.10)
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_background"]
+resource_name = "화면 배경"
+bg_color = Color(1, 1, 1, 1)
+
+[resource]
+BoardCell/base_type = &"Button"
+BoardCell/styles/disabled = SubResource("StyleBoxFlat_cell_normal")
+BoardCell/styles/focus = SubResource("StyleBoxFlat_cell_focus")
+BoardCell/styles/hover = SubResource("StyleBoxFlat_cell_hover")
+BoardCell/styles/normal = SubResource("StyleBoxFlat_cell_normal")
+BoardCell/styles/pressed = SubResource("StyleBoxFlat_cell_pressed")
+BoardMark/base_type = &"Control"
+BoardMark/colors/o_color = Color(0.92941177, 0.6392157, 0.6509804, 1)
+BoardMark/colors/x_color = Color(0.5529412, 0.70980394, 0.92156863, 1)
+Button/colors/font_color = Color(0.25882354, 0.2745098, 0.3137255, 1)
+Button/colors/font_disabled_color = Color(0.44705883, 0.46666667, 0.5098039, 1)
+Button/colors/font_focus_color = Color(0.25882354, 0.2745098, 0.3137255, 1)
+Button/colors/font_hover_color = Color(0.25882354, 0.2745098, 0.3137255, 1)
+Button/colors/font_pressed_color = Color(0.25882354, 0.2745098, 0.3137255, 1)
+Button/styles/disabled = SubResource("StyleBoxFlat_normal")
+Button/styles/focus = SubResource("StyleBoxFlat_focus")
+Button/styles/hover = SubResource("StyleBoxFlat_hover")
+Button/styles/normal = SubResource("StyleBoxFlat_normal")
+Button/styles/pressed = SubResource("StyleBoxFlat_pressed")
+GridContainer/constants/h_separation = 0
+GridContainer/constants/v_separation = 0
+Heading/base_type = &"Label"
+Heading/colors/font_color = Color(0.14509805, 0.15686275, 0.19607843, 1)
+Label/colors/font_color = Color(0.25882354, 0.2745098, 0.3137255, 1)
+MainMenuButton/base_type = &"Button"
+MainMenuButton/styles/disabled = SubResource("StyleBoxFlat_menu_normal")
+MainMenuButton/styles/focus = SubResource("StyleBoxFlat_menu_focus")
+MainMenuButton/styles/hover = SubResource("StyleBoxFlat_menu_hover")
+MainMenuButton/styles/normal = SubResource("StyleBoxFlat_menu_normal")
+MainMenuButton/styles/pressed = SubResource("StyleBoxFlat_menu_pressed")
+Panel/styles/panel = SubResource("StyleBoxFlat_background")
+StageButton/base_type = &"MainMenuButton"
+StageButton/colors/font_disabled_color = Color(0.2078431, 0.2549020, 0.3372549, 1)
+StageButton/colors/icon_disabled_color = Color(1, 1, 1, 1)
+StageButton/styles/disabled = SubResource("StyleBoxFlat_stage_locked")
+VBoxContainer/constants/separation = 12

@@ -1,0 +1,188 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stage/stage_map.gd" id="1_map"]
+[ext_resource type="Theme" path="res://ui/game_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://menu/menu_background.tscn" id="3_background"]
+[ext_resource type="FontFile" path="res://assets/fonts/Cafe24Ssurround-v2.0.ttf" id="4_font"]
+[ext_resource type="PackedScene" path="res://game/main.tscn" id="5_game"]
+[ext_resource type="Script" path="res://stage/stage_path.gd" id="6_path"]
+[ext_resource type="PackedScene" path="res://stage/stage_button.tscn" id="7_button"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_map_panel"]
+content_margin_left = 32.0
+content_margin_top = 26.0
+content_margin_right = 32.0
+content_margin_bottom = 26.0
+bg_color = Color(0.9843137, 0.9882353, 1, 0.97)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8784314, 0.9058824, 0.9529412, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_color = Color(0.3882353, 0.4509804, 0.5686275, 0.13)
+shadow_size = 12
+shadow_offset = Vector2(0, 5)
+
+[node name="StageMap" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_map")
+game_scene = ExtResource("5_game")
+
+[node name="Background" parent="." instance=ExtResource("3_background")]
+layout_mode = 1
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+
+[node name="Center" type="CenterContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PagePadding" type="MarginContainer" parent="Scroll/Center"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 24
+
+[node name="Content" type="VBoxContainer" parent="Scroll/Center/PagePadding"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Header" type="VBoxContainer" parent="Scroll/Center/PagePadding/Content"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Scroll/Center/PagePadding/Content/Header"]
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 58
+text = "스테이지 맵"
+horizontal_alignment = 1
+
+[node name="ProgressLabel" type="Label" parent="Scroll/Center/PagePadding/Content/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 17
+text = "열린 스테이지  1 / 2  ·  3번부터 준비 중"
+horizontal_alignment = 1
+
+[node name="MapPanel" type="PanelContainer" parent="Scroll/Center/PagePadding/Content"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_map_panel")
+
+[node name="StagePath" type="Control" parent="Scroll/Center/PagePadding/Content/MapPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(856, 298)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("6_path")
+
+[node name="Stage01" parent="Scroll/Center/PagePadding/Content/MapPanel/StagePath" instance=ExtResource("7_button")]
+layout_mode = 1
+anchor_left = 0.106
+anchor_right = 0.106
+offset_left = -89.0
+offset_right = 89.0
+disabled = false
+icon = null
+stage_title = "기본 틱택토"
+
+[node name="Stage02" parent="Scroll/Center/PagePadding/Content/MapPanel/StagePath" instance=ExtResource("7_button")]
+layout_mode = 1
+anchor_left = 0.368667
+anchor_right = 0.368667
+offset_left = -89.0
+offset_right = 89.0
+stage_title = "가운데는 출입 금지"
+
+[node name="Stage03" parent="Scroll/Center/PagePadding/Content/MapPanel/StagePath" instance=ExtResource("7_button")]
+layout_mode = 1
+anchor_left = 0.631333
+anchor_right = 0.631333
+offset_left = -89.0
+offset_right = 89.0
+
+[node name="Stage04" parent="Scroll/Center/PagePadding/Content/MapPanel/StagePath" instance=ExtResource("7_button")]
+layout_mode = 1
+anchor_left = 0.894
+anchor_right = 0.894
+offset_left = -89.0
+offset_right = 89.0
+
+[node name="Stage05" parent="Scroll/Center/PagePadding/Content/MapPanel/StagePath" instance=ExtResource("7_button")]
+layout_mode = 1
+anchor_left = 0.894
+anchor_right = 0.894
+offset_left = -89.0
+offset_top = 113.0
+offset_right = 89.0
+offset_bottom = 185.0
+
+[node name="Stage06" parent="Scroll/Center/PagePadding/Content/MapPanel/StagePath" instance=ExtResource("7_button")]
+layout_mode = 1
+anchor_left = 0.631333
+anchor_right = 0.631333
+offset_left = -89.0
+offset_top = 113.0
+offset_right = 89.0
+offset_bottom = 185.0
+
+[node name="Stage07" parent="Scroll/Center/PagePadding/Content/MapPanel/StagePath" instance=ExtResource("7_button")]
+layout_mode = 1
+anchor_left = 0.368667
+anchor_right = 0.368667
+offset_left = -89.0
+offset_top = 113.0
+offset_right = 89.0
+offset_bottom = 185.0
+
+[node name="Stage08" parent="Scroll/Center/PagePadding/Content/MapPanel/StagePath" instance=ExtResource("7_button")]
+layout_mode = 1
+anchor_left = 0.106
+anchor_right = 0.106
+offset_left = -89.0
+offset_top = 113.0
+offset_right = 89.0
+offset_bottom = 185.0
+
+[node name="Stage09" parent="Scroll/Center/PagePadding/Content/MapPanel/StagePath" instance=ExtResource("7_button")]
+layout_mode = 1
+anchor_left = 0.106
+anchor_right = 0.106
+offset_left = -89.0
+offset_top = 226.0
+offset_right = 89.0
+offset_bottom = 298.0
+
+[node name="BackButton" type="Button" parent="Scroll/Center/PagePadding/Content"]
+custom_minimum_size = Vector2(218, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"MainMenuButton"
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 18
+text = "메인 메뉴"
+
+[connection signal="pressed" from="Scroll/Center/PagePadding/Content/BackButton" to="." method="_on_back_pressed"]
