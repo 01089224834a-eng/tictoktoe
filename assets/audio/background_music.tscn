@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" uid="uid://cvniq41v4fm47" path="res://assets/audio/Cozy-Game-Loop.ogg" id="1_music"]
+
+[node name="BackgroundMusic" type="AudioStreamPlayer"]
+stream = ExtResource("1_music")
+volume_db = -14.0
+autoplay = true

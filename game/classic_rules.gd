@@ -29,14 +29,44 @@ func can_play(board: Array[int], index: int) -> bool:
 	return index >= 0 and index < board.size() and board[index] == Cell.EMPTY
 
 
+func get_legal_moves(board: Array[int]) -> Array[int]:
+	var moves: Array[int] = []
+	for index in board.size():
+		if can_play(board, index):
+			moves.append(index)
+	return moves
+
+
 # GameSession이 can_play()로 확인한 다음 호출한다. 전달받은 보드에 돌을 기록한다.
+# 봇의 가상 착수도 이 함수를 쓰므로 전달받은 보드 안에서만 상태를 바꾼다.
 func apply_move(board: Array[int], index: int, player: Cell) -> void:
 	board[index] = player
 
 
+func get_winning_lines() -> Array:
+	return WINNING_LINES
+
+
+func get_win_result(player: Cell) -> Result:
+	return Result.X_WON if player == Cell.X else Result.O_WON
+
+
+func get_opponent(player: Cell) -> Cell:
+	return Cell.O if player == Cell.X else Cell.X
+
+
+# 봇의 위치 점수에 쓰는 기본값이다. 보드 모양이 달라지는 규칙에서 재정의할 수 있다.
+func get_position_value(index: int) -> int:
+	if index == 4:
+		return 2
+	if index in [0, 2, 6, 8]:
+		return 1
+	return 0
+
+
 # 착수 직후 호출한다. 마지막 빈칸에서 이길 수도 있으므로 승리를 먼저 검사한다.
 func evaluate(board: Array[int]) -> Result:
-	for line in WINNING_LINES:
+	for line in get_winning_lines():
 		var mark: int = board[line[0]]
 		if mark == board[line[1]] and mark == board[line[2]]:
 			if mark == Cell.X:
@@ -44,6 +74,6 @@ func evaluate(board: Array[int]) -> Result:
 			if mark == Cell.O:
 				return Result.O_WON
 
-	if board.has(Cell.EMPTY):
+	if not get_legal_moves(board).is_empty():
 		return Result.IN_PROGRESS
 	return Result.DRAW

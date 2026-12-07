@@ -165,6 +165,23 @@ shadow_color = Color(0.3882353, 0.4509804, 0.5686275, 0.09)
 shadow_size = 5
 shadow_offset = Vector2(0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stage_locked"]
+resource_name = "잠긴 스테이지"
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.6901961, 0.7372549, 0.8156863, 1)
+border_width_bottom = 2
+border_color = Color(0.6117647, 0.6705882, 0.7686275, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
+shadow_color = Color(0.3882353, 0.4509804, 0.5686275, 0.10)
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_background"]
 resource_name = "화면 배경"
 bg_color = Color(1, 1, 1, 1)
@@ -201,4 +218,8 @@ MainMenuButton/styles/hover = SubResource("StyleBoxFlat_menu_hover")
 MainMenuButton/styles/normal = SubResource("StyleBoxFlat_menu_normal")
 MainMenuButton/styles/pressed = SubResource("StyleBoxFlat_menu_pressed")
 Panel/styles/panel = SubResource("StyleBoxFlat_background")
+StageButton/base_type = &"MainMenuButton"
+StageButton/colors/font_disabled_color = Color(0.2078431, 0.2549020, 0.3372549, 1)
+StageButton/colors/icon_disabled_color = Color(1, 1, 1, 1)
+StageButton/styles/disabled = SubResource("StyleBoxFlat_stage_locked")
 VBoxContainer/constants/separation = 12

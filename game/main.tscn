@@ -15,6 +15,9 @@ theme = ExtResource("3_theme")
 script = ExtResource("1_main")
 cell_scene = ExtResource("2_cell")
 
+[node name="BotTurnTimer" type="Timer" parent="."]
+one_shot = true
+
 [node name="Background" type="Panel" parent="."]
 layout_mode = 1
 anchors_preset = 15
@@ -57,3 +60,11 @@ text = "다시 시작"
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 text = "다음 스테이지"
+
+[node name="StageMapButton" type="Button" parent="Center/Content"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "스테이지 맵"
+
+[connection signal="pressed" from="Center/Content/StageMapButton" to="." method="_on_stage_map_pressed"]
+[connection signal="timeout" from="BotTurnTimer" to="." method="_on_bot_turn_timer_timeout"]
