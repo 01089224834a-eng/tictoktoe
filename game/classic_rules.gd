@@ -47,6 +47,29 @@ func get_winning_lines() -> Array:
 	return WINNING_LINES
 
 
+# 결과 연출도 승패 판정과 같은 규칙으로 실제 완성된 줄을 찾는다.
+func get_completed_lines(board: Array[int], player: Cell) -> Array:
+	var completed: Array = []
+	if player != Cell.X and player != Cell.O:
+		return completed
+	for line in get_winning_lines():
+		if _get_line_mark(board, line) == player:
+			completed.append(line)
+	return completed
+
+
+func _get_line_mark(board: Array[int], line: Array) -> int:
+	if line.is_empty():
+		return Cell.EMPTY
+	var mark := board[line[0]]
+	if mark != Cell.X and mark != Cell.O:
+		return Cell.EMPTY
+	for index in line:
+		if board[index] != mark:
+			return Cell.EMPTY
+	return mark
+
+
 func get_win_result(player: Cell) -> Result:
 	return Result.X_WON if player == Cell.X else Result.O_WON
 
@@ -67,11 +90,10 @@ func get_position_value(index: int) -> int:
 # 착수 직후 호출한다. 마지막 빈칸에서 이길 수도 있으므로 승리를 먼저 검사한다.
 func evaluate(board: Array[int]) -> Result:
 	for line in get_winning_lines():
-		var mark: int = board[line[0]]
-		if mark == board[line[1]] and mark == board[line[2]]:
-			if mark == Cell.X:
+		match _get_line_mark(board, line):
+			Cell.X:
 				return Result.X_WON
-			if mark == Cell.O:
+			Cell.O:
 				return Result.O_WON
 
 	if not get_legal_moves(board).is_empty():

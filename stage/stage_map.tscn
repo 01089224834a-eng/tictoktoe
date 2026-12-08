@@ -107,7 +107,6 @@ offset_left = -89.0
 offset_right = 89.0
 disabled = false
 icon = null
-stage_title = "기본 틱택토"
 
 [node name="Stage02" parent="Scroll/Center/PagePadding/Content/MapPanel/StagePath" instance=ExtResource("7_button")]
 layout_mode = 1
@@ -115,7 +114,6 @@ anchor_left = 0.368667
 anchor_right = 0.368667
 offset_left = -89.0
 offset_right = 89.0
-stage_title = "가운데는 출입 금지"
 
 [node name="Stage03" parent="Scroll/Center/PagePadding/Content/MapPanel/StagePath" instance=ExtResource("7_button")]
 layout_mode = 1

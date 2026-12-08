@@ -43,7 +43,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(0.2392157, 0.2823529, 0.3568627, 1)
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 14
-text = "stage 1"
+text = "STAGE 1"
 horizontal_alignment = 1
 
 [node name="StageTitle" type="Label" parent="Captions"]

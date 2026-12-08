@@ -21,9 +21,10 @@ func _ready() -> void:
 		var button := child as StageButton
 		if button == null:
 			continue
-		var stage_name := "stage %d" % (stage_index + 1)
-		if not button.stage_title.strip_edges().is_empty():
-			stage_name += " · " + button.stage_title
+		var stage_name := "STAGE %d" % (stage_index + 1)
+		var stage_title := button.get_stage_title()
+		if not stage_title.strip_edges().is_empty():
+			stage_name += " · " + stage_title
 		button.disabled = not _session.is_stage_unlocked(stage_index)
 		if not button.disabled:
 			button.icon = null

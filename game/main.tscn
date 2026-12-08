@@ -3,6 +3,117 @@
 [ext_resource type="Script" uid="uid://bluxwpgjmy68x" path="res://game/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://game/cell.tscn" id="2_cell"]
 [ext_resource type="Theme" path="res://ui/game_theme.tres" id="3_theme"]
+[ext_resource type="FontFile" path="res://assets/fonts/Cafe24Ssurround-v2.0.ttf" id="4_font"]
+[ext_resource type="PackedScene" path="res://game/match_card.tscn" id="5_card"]
+[ext_resource type="PackedScene" path="res://game/round_intro.tscn" id="6_intro"]
+[ext_resource type="Script" path="res://game/board_feedback.gd" id="7_feedback"]
+[ext_resource type="PackedScene" path="res://game/result_popup.tscn" id="8_result"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_blue_corner"]
+bg_color = Color(0.89, 0.93, 0.985, 0.64)
+corner_radius_top_left = 220
+corner_radius_top_right = 220
+corner_radius_bottom_left = 220
+corner_radius_bottom_right = 220
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rose_corner"]
+bg_color = Color(0.985, 0.897, 0.922, 0.57)
+corner_radius_top_left = 220
+corner_radius_top_right = 220
+corner_radius_bottom_left = 220
+corner_radius_bottom_right = 220
+corner_detail = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_player_idle"]
+content_margin_left = 11.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.949, 0.965, 0.988, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_left = 13
+corner_radius_bottom_right = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_player_active"]
+content_margin_left = 11.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.895, 0.932, 0.985, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.570, 0.710, 0.906, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_left = 13
+corner_radius_bottom_right = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bot_idle"]
+content_margin_left = 11.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.991, 0.944, 0.951, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_left = 13
+corner_radius_bottom_right = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bot_active"]
+content_margin_left = 11.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.985, 0.910, 0.928, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.905, 0.622, 0.676, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_left = 13
+corner_radius_bottom_right = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialog"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.882, 0.901, 0.932, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_window"]
+bg_color = Color(0.953, 0.963, 0.98, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+expand_margin_top = 32.0
+
+[sub_resource type="Theme" id="Theme_leave"]
+default_font = ExtResource("4_font")
+default_font_size = 15
+AcceptDialog/styles/panel = SubResource("StyleBoxFlat_dialog")
+Label/colors/font_color = Color(0.176, 0.198, 0.247, 1)
+Window/colors/title_color = Color(0.176, 0.198, 0.247, 1)
+Window/colors/title_outline_modulate = Color(1, 1, 1, 0)
+Window/constants/close_v_offset = 18
+Window/constants/title_height = 32
+Window/styles/embedded_border = SubResource("StyleBoxFlat_window")
+Window/styles/embedded_unfocused_border = SubResource("StyleBoxFlat_window")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_highlight"]
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
 
 [node name="Main" type="Control" unique_id=605597896]
 layout_mode = 3
@@ -26,45 +137,206 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+clip_contents = true
 
-[node name="Center" type="CenterContainer" parent="." unique_id=812051147]
+[node name="BlueCorner" type="Panel" parent="Background"]
+layout_mode = 0
+offset_left = -214.0
+offset_top = -244.0
+offset_right = 218.0
+offset_bottom = 188.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_blue_corner")
+
+[node name="RoseCorner" type="Panel" parent="Background"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -230.0
+offset_top = -190.0
+offset_right = 230.0
+offset_bottom = 270.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rose_corner")
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 40.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+
+[node name="Center" type="CenterContainer" parent="Scroll" unique_id=812051147]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PagePadding" type="MarginContainer" parent="Scroll/Center"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 18
+
+[node name="Content" type="VBoxContainer" parent="Scroll/Center/PagePadding" unique_id=1385119532]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="StageHeading" type="VBoxContainer" parent="Scroll/Center/PagePadding/Content"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="StageLabel" type="Label" parent="Scroll/Center/PagePadding/Content/StageHeading" unique_id=1678917826]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.365, 0.414, 0.502, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 15
+text = "STAGE 1"
+horizontal_alignment = 1
+
+[node name="StageTitle" type="Label" parent="Scroll/Center/PagePadding/Content/StageHeading"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 36
+text = "기본 틱택토"
+horizontal_alignment = 1
+max_lines_visible = 1
+text_overrun_behavior = 3
+
+[node name="Matchup" type="HBoxContainer" parent="Scroll/Center/PagePadding/Content"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="PlayerCard" parent="Scroll/Center/PagePadding/Content/Matchup" instance=ExtResource("5_card")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_player_idle")
+active_style = SubResource("StyleBoxFlat_player_active")
+
+[node name="Versus" type="Label" parent="Scroll/Center/PagePadding/Content/Matchup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.412, 0.451, 0.525, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 13
+text = "VS"
+horizontal_alignment = 1
+
+[node name="BotCard" parent="Scroll/Center/PagePadding/Content/Matchup" instance=ExtResource("5_card")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_bot_idle")
+participant_name = "NORMAL"
+preview_mark = "O"
+active_style = SubResource("StyleBoxFlat_bot_active")
+
+[node name="BoardArea" type="MarginContainer" parent="Scroll/Center/PagePadding/Content"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="Board" type="GridContainer" parent="Scroll/Center/PagePadding/Content/BoardArea" unique_id=414924259]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 3
+
+[node name="BoardFeedback" type="Control" parent="Scroll/Center/PagePadding/Content/BoardArea"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("7_feedback")
+highlight_style = SubResource("StyleBoxFlat_highlight")
+
+[node name="Actions" type="VBoxContainer" parent="Scroll/Center/PagePadding/Content"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 8
+
+[node name="RestartButton" type="Button" parent="Scroll/Center/PagePadding/Content/Actions" unique_id=1207909569]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 15
+text = "다시 시작"
+
+[node name="NextButton" type="Button" parent="Scroll/Center/PagePadding/Content/Actions" unique_id=509007850]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 15
+text = "다음 스테이지"
+
+[node name="BackButton" type="Button" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(44, 40)
+layout_mode = 0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 64.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 22
+text = "‹"
+tooltip_text = "뒤로 가기"
+accessibility_name = "뒤로 가기"
+
+[node name="RoundIntro" parent="." instance=ExtResource("6_intro")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="ResultPopup" parent="." instance=ExtResource("8_result")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="LeaveShade" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+color = Color(0.258, 0.298, 0.385, 0.13)
 
-[node name="Content" type="VBoxContainer" parent="Center" unique_id=1385119532]
-layout_mode = 2
+[node name="LeaveConfirmation" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "대국 나가기"
+initial_position = 2
+size = Vector2i(320, 130)
+visible = false
+exclusive = true
+theme = SubResource("Theme_leave")
+ok_button_text = "나가기"
+dialog_text = "나가시겠습니까?"
+cancel_button_text = "계속하기"
 
-[node name="StageLabel" type="Label" parent="Center/Content" unique_id=1678917826]
-layout_mode = 2
-theme_type_variation = &"Heading"
-theme_override_font_sizes/font_size = 24
-horizontal_alignment = 1
-
-[node name="StatusLabel" type="Label" parent="Center/Content" unique_id=662332874]
-layout_mode = 2
-horizontal_alignment = 1
-
-[node name="Board" type="GridContainer" parent="Center/Content" unique_id=414924259]
-layout_mode = 2
-
-[node name="RestartButton" type="Button" parent="Center/Content" unique_id=1207909569]
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-text = "다시 시작"
-
-[node name="NextButton" type="Button" parent="Center/Content" unique_id=509007850]
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-text = "다음 스테이지"
-
-[node name="StageMapButton" type="Button" parent="Center/Content"]
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-text = "스테이지 맵"
-
-[connection signal="pressed" from="Center/Content/StageMapButton" to="." method="_on_stage_map_pressed"]
 [connection signal="timeout" from="BotTurnTimer" to="." method="_on_bot_turn_timer_timeout"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_pressed"]
+[connection signal="finished" from="RoundIntro" to="." method="_update_turn"]
+[connection signal="finished" from="Scroll/Center/PagePadding/Content/BoardArea/BoardFeedback" to="." method="_on_board_feedback_finished"]
+[connection signal="action_pressed" from="ResultPopup" to="." method="_on_result_action_pressed"]
+[connection signal="canceled" from="LeaveConfirmation" to="." method="_on_leave_canceled"]
+[connection signal="confirmed" from="LeaveConfirmation" to="." method="_on_leave_confirmed"]

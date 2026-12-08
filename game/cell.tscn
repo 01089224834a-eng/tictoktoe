@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://game/board_mark.gd" id="2_mark"]
 
 [node name="Cell" type="Button" unique_id=1859843608]
-custom_minimum_size = Vector2(64, 64)
+custom_minimum_size = Vector2(96, 96)
 theme = ExtResource("1_theme")
 theme_type_variation = &"BoardCell"
 
@@ -18,3 +18,4 @@ grow_vertical = 2
 mouse_filter = 2
 theme_type_variation = &"BoardMark"
 script = ExtResource("2_mark")
+reference_size = 64.0

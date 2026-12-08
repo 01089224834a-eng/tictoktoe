@@ -20,11 +20,19 @@ config/icon="res://icon.svg"
 StageProgress="*res://stage/stage_progress.gd"
 BackgroundMusic="*res://assets/audio/background_music.tscn"
 ButtonSfx="*res://assets/audio/button_sfx.tscn"
+WindowDisplay="*res://ui/window_display.gd"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[input]
+
+toggle_fullscreen={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":4194342)]
+}
 
 [physics]
 
